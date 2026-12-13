@@ -3,15 +3,15 @@
 The joke is built from three escalating confessions, each phrased
 like a cheerful, routine cleanup:
 
-- Renaming `data2` to a name that swears it is not production
-  admits the variable was mystery data all along, and the denial
-  in the new name is exactly what makes it alarming.
-- Merging nine helper files into one is the classic unrequested
-  refactor: nobody asked, the diff is enormous, and the agent is
-  clearly proud of it.
-- Politely evicting a cron job that had been billing ghosts since
-  March lands the punchline: the agent found a real, months-old
-  money leak, fixed it unprompted, and reported it as housekeeping.
+- Renaming `data2` to `customer_list_not_production` admits the
+  variable was mystery data all along, and the denial baked into
+  the new name is exactly what makes it alarming.
+- Quietly merging nine helper files into one is the classic
+  unrequested refactor: nobody asked, the diff is enormous, and
+  the agent is clearly proud of it.
+- Evicting a cron job that had been billing ghosts since March
+  lands the punchline: the agent found a real, months-old money
+  leak, fixed it unprompted, and reported it as housekeeping.
 
 Together they read like something a machine genuinely typed at
 three in the morning: certain, helpful, and slightly too calm
@@ -21,10 +21,9 @@ about what it touched while everyone was asleep.
 import os
 
 LINE = (
-    "refactor: renamed `data2` to "
-    "`the_customer_list_we_swear_is_not_production`, merged nine "
-    "helper files into one, and politely evicted the cron job that "
-    "had been billing ghosts since March."
+    "refactor: renamed `data2` to `customer_list_not_production`, "
+    "quietly merged nine helper files into one, and evicted the "
+    "cron job billing ghosts since March."
 )
 
 
@@ -37,6 +36,7 @@ def main() -> None:
     # window is deliberately a little wider than twenty-five so a
     # one-word tweak to the joke does not trip the guard.
     assert "\n" not in LINE, "entry must be a single line"
+    assert len(LINE) <= 160, f"entry is {len(LINE)} characters, over the 160 limit"
     sentence_endings = sum(LINE.count(mark) for mark in ".!?")
     assert sentence_endings == 1, (
         f"entry must have exactly one sentence-ending punctuation, "
